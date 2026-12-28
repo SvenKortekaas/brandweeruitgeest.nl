@@ -45,6 +45,8 @@ Fase 3: migratie. Uitgevoerd 28-09-2026, wacht op controle door Sven (op v2.bran
 
 ## Beslissingen van Sven
 
+- 07-12-2026: geen Trivy in GitHub Actions. Eenmalige scan door Claude: geen geheimen in de repo en geen kwetsbaarheden in de eigen pakketten (Pillow, Jinja2, Markdown, PyYAML, MarkupSafe). Alleen meldingen in pakketten die pip zelf meelevert (urllib3, msgpack, setuptools); die komen niet op de site. CodeQL, secret scanning en Dependabot blijven (besluit 28-10-2026).
+
 - 03-11-2026: pull requests `v2` naar `master` voortaan met "Create a merge commit" (#68 als eerste), niet meer squash. Zo staan de commits van `v2` in `master` en toont een volgende pull request alleen de nieuwe commits. Toegestaan: de branchbeveiliging vraagt geen lineaire historie.
 
 - 03-11-2026: posts op Facebook en Instagram bij een melding met een slachtoffer of patiënt (reanimatie, afhijsen, til assistentie, assistentie ambulance, letsel, persoon te water en dergelijke) zonder wervingstekst, vacature en #heldengezocht: dat is niet netjes naar de slachtoffers. Alleen de feiten en de link naar alle uitrukken. Herkenning met `MEDISCH` in `tools/sociaal.py`, dezelfde lijst als het privacyfilter in `check.py`.
