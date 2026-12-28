@@ -6,7 +6,7 @@ Logboek voor overdracht tussen sessies. Lees eerst `CLAUDE.md`, dan dit bestand.
 
 Live sinds 28-09-2026: brandweeruitgeest.nl draait op de nieuwe site. Werkwijze: Claude werkt op `v2` (testsite), Sven voegt pull requests samen naar `master`.
 
-Fase 3: migratie. Uitgevoerd 28-09-2026, wacht op controle door Sven (op v2.brandweeruitgeest.nl). Fase 2 afgerond en goedgekeurd (27-09-2026). Fase 1 is goedgekeurd (27-09-2026).
+Fase 1 tot en met 5 zijn af. De site is in beheer: nieuwe uitrukken komen automatisch uit P2000 en gaan naar Facebook en Instagram. Stand van vandaag: zie Volgende stap.
 
 ## Gedaan
 
@@ -228,14 +228,17 @@ Fase 3: migratie. Uitgevoerd 28-09-2026, wacht op controle door Sven (op v2.bran
 
 ## Volgende stap
 
-Stand 21-10-2026 (overdracht naar een nieuwe sessie): de site is live en alles tot en met #64 staat in `master`. Op `v2` staan daarna alleen nog `VOORTGANG.md`-updates (gaan mee met de volgende pull request).
+Stand 28-12-2026: alles tot en met #70 staat in `master`, er staan geen pull requests open. `v2` en `master` zijn gelijk.
 
 Wat werkt:
-- P2000-keten volledig automatisch: Home Assistant, import, vastleggen in `master` (bypass op de branchbeveiliging), publiceren met omgeving `p2000`. Getest met echte uitrukken (29-09, 01-10 en 20-10-2026).
-- HA geeft sinds 20-10-2026 `trigger_message` door (het brandweerbericht) in plaats van de eerste melding van het incident. Nog niet gezien bij een echte uitruk.
-- Facebook en Instagram: posten werkt (21-10-2026, uitruk van 20-10 via "Uitruk alsnog", goedgekeurd door Sven). Facebook met paginatoken. Een automatische post vanuit "P2000-uitruk" is nog niet gezien.
-- Mislukt een post: workflow "Uitruk alsnog op Facebook en Instagram" (datum en tijd, beide of een van de twee), binnen 7 dagen.
-- Bewaking tegen sessielinks. Let op: het aanmaken van een pull request via de GitHub-koppeling zette er een sessielink in de footer; daarna de beschrijving zonder footer bijgewerkt. Controleer de beschrijving na het aanmaken.
+- P2000-keten volledig automatisch: Home Assistant (dongle of FSR, wie het eerst is), import, vastleggen in `master`, publiceren, posten op Facebook en Instagram. Van 1-11 tot en met 28-12 kwamen 13 uitrukken binnen (nr 77 tot en met 89): elk één keer op de site en één keer gepost, de dubbele meldingen van dongle en FSR zijn overgeslagen. Eén run (9-12) werd door GitHub geannuleerd omdat er drie meldingen binnen 8 seconden kwamen; de uitruk kwam via een andere run wel online (de bekende `shortcut:` in `p2000.yml`).
+- Posts bij een melding met een slachtoffer of patiënt zonder werving (#68, besluit 03-11-2026).
+- Pull requests met "Create a merge commit" (sinds #68).
+- Mislukt een post: workflow "Uitruk alsnog op Facebook en Instagram", binnen 7 dagen.
+- Beveiliging: CodeQL (wekelijks, geslaagd), Dependabot 0 open meldingen (28-12-2026). Geen Trivy (besluit 07-12-2026).
+- Let op bij pull requests: de omgeving zet onder de beschrijving een footer. Een sessielink daarin moet weg; de algemene link naar Claude Code zonder sessie laat de controle door.
+
+28-12-2026: publiceren na #70 mislukte één keer omdat de FTP-server vanaf de runner van GitHub niet bereikbaar was (na 60 seconden geen verbinding). Sven startte de run opnieuw en toen lukte het. Gebeurt dit vaker, dan Cloud86 vragen of hun firewall adressen van GitHub blokkeert. Claude start een publicatie nooit zelf opnieuw.
 
 Audit 21-10-2026 (ponytail), uitgevoerd met akkoord van Sven, in een pull request naar `master`:
 - P2000: imports lopen na elkaar (concurrency in `p2000.yml`) en een conflict bij het vastleggen stopt de run met een fout. Eerder kon een tweede melding binnen een minuut een uitruk kwijtraken die toch op Facebook en Instagram kwam.
@@ -266,8 +269,8 @@ Kwetsbaarheden (27-10-2026): GitHub meldde 3 Dependabot-meldingen (de lijst is v
   7. Workflows draaien in tijdzone Europe/Amsterdam, zodat de jaarwisseling klopt.
   De gebouwde site is gelijk, op één commentaarregel in `.htaccess` na.
 
-Eerstvolgende stappen:
-1. Sven: secret scanning met push protection aanzetten (Settings, Advanced Security).
+Eerstvolgende stappen (28-12-2026):
+1. Sven: nagaan of secret scanning met push protection aanstaat (Settings, Advanced Security); Claude kan dat niet lezen.
 2. Sven: in de branchbeveiliging van `master` de check "Geen sessielinks / controleren" verplicht maken.
 3. Actuele feiten (Sven): eisen voor nieuwe leden, copyrighttekst, wervingstekst op de site.
 4. Foto's 12-2001 en 12-1536 (Sven, nog niet).
