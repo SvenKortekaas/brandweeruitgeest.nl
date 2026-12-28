@@ -228,7 +228,7 @@ Fase 1 tot en met 5 zijn af. De site is in beheer: nieuwe uitrukken komen automa
 
 ## Volgende stap
 
-Stand 28-12-2026: alles tot en met #70 staat in `master`, er staan geen pull requests open. `v2` en `master` zijn gelijk.
+Stand 28-12-2026: alles tot en met #70 staat in `master`, er staan geen pull requests open. Op `v2` staat daarna alleen deze update van `VOORTGANG.md` (gaat mee met de volgende pull request).
 
 Wat werkt:
 - P2000-keten volledig automatisch: Home Assistant (dongle of FSR, wie het eerst is), import, vastleggen in `master`, publiceren, posten op Facebook en Instagram. Van 1-11 tot en met 28-12 kwamen 13 uitrukken binnen (nr 77 tot en met 89): elk één keer op de site en één keer gepost, de dubbele meldingen van dongle en FSR zijn overgeslagen. Eén run (9-12) werd door GitHub geannuleerd omdat er drie meldingen binnen 8 seconden kwamen; de uitruk kwam via een andere run wel online (de bekende `shortcut:` in `p2000.yml`).
